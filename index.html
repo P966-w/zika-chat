@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-color-theme="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>字卡传讯</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar" id="charAvatar">💬</div>
+        <div class="chat-header-info">
+          <div class="chat-char-name" id="charName">角色</div>
+          <div class="chat-char-status" id="charStatus">在线</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="icon-btn" id="btnCards" title="字卡库">📇</button>
+        <button class="icon-btn" id="btnChar" title="角色信息">⚙️</button>
+        <button class="icon-btn" id="btnTheme" title="主题">🌓</button>
+      </div>
+    </header>
+
+    <main class="chat-messages" id="messageList"></main>
+
+    <div class="chat-new-banner" id="newMsgBanner" hidden>有新消息 ↓</div>
+
+    <footer class="chat-input-bar">
+      <textarea id="msgInput" class="chat-input" rows="1" placeholder="说点什么…"></textarea>
+      <button id="btnSend" class="chat-send-btn">发送</button>
+    </footer>
+  </div>
+
+  <div class="modal" id="cardsModal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>字卡回复库</span>
+        <button class="icon-btn modal-close" data-close="cardsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cards-toolbar">
+          <button class="btn" id="btnAddCard">+ 新增字卡</button>
+          <button class="btn" id="btnBatchImport">批量导入</button>
+          <button class="btn btn-ghost" id="btnClearCards">清空</button>
+        </div>
+        <div class="cards-list" id="cardsList"></div>
+        <div class="cards-batch" id="batchImportArea" hidden>
+          <textarea id="batchText" class="batch-textarea" placeholder="一行一条，粘贴后点导入"></textarea>
+          <div class="batch-actions">
+            <button class="btn" id="btnBatchConfirm">导入</button>
+            <button class="btn btn-ghost" id="btnBatchCancel">取消</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="charModal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>角色信息</span>
+        <button class="icon-btn modal-close" data-close="charModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-row">名字
+          <input id="inputCharName" class="input" type="text" maxlength="20">
+        </label>
+        <label class="form-row">头像（emoji 或图片 URL）
+          <input id="inputCharAvatar" class="input" type="text" maxlength="200">
+        </label>
+        <label class="form-row">状态
+          <input id="inputCharStatus" class="input" type="text" maxlength="30">
+        </label>
+        <div class="form-actions">
+          <button class="btn" id="btnSaveChar">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notifyContainer" class="notify-container"></div>
+
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/modal.js"></script>
+  <script src="js/core/notify.js"></script>
+  <script src="js/core/sound.js"></script>
+  <script src="js/chat/cards.js"></script>
+  <script src="js/chat/messages.js"></script>
+  <script src="js/chat/queue.js"></script>
+  <script src="js/chat/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
